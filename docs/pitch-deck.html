@@ -11,7 +11,7 @@
   @page { size: 1280px 720px; margin: 0; }
   * { box-sizing: border-box; margin: 0; }
   body { font-family: "Anek Tamil", system-ui, sans-serif; color: #17211d; font-size: 20px; line-height: 1.38; }
-  section { width: 1280px; height: 720px; padding: 46px 64px 40px; background: #f7f4ec; position: relative; page-break-after: always; overflow: hidden; display: flex; flex-direction: column; }
+  section { width: 1280px; height: 720px; padding: 46px 64px 40px; background: #fff; position: relative; page-break-after: always; overflow: hidden; display: flex; flex-direction: column; }
   section::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: #0a5c4a; }
   .kicker { font-size: 15px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #0a5c4a; margin-bottom: 6px; }
   h1 { font-size: 38px; line-height: 1.15; font-weight: 700; margin-bottom: 18px; max-width: 1050px; }
@@ -25,15 +25,16 @@
   .two { grid-template-columns: 1fr 1fr; }
   .three { grid-template-columns: repeat(3, 1fr); }
   .four { grid-template-columns: repeat(4, 1fr); }
-  .box { background: #fff; border: 1px solid #e3ded1; border-radius: 16px; padding: 18px 20px; }
+  .box { background: #f6f8f7; border: 1px solid #dfe6e3; border-radius: 16px; padding: 18px 20px; }
   .box.tint { background: #e9f3ef; border-color: #cfe3db; }
-  .box.sun { background: #fdf3dc; border-color: #f1dca9; }
+  .box.sun { background: #e9f3ef; border-color: #0a5c4a; border-width: 2px; }
+  .box.tint table { background: #fff; }
   .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #0a5c4a; color: #fff; font-weight: 700; font-size: 18px; margin-bottom: 8px; }
   .lead { font-size: 23px; max-width: 1080px; margin-bottom: 16px; }
   .small { font-size: 16.5px; color: #47544e; }
   .foot { position: absolute; left: 64px; right: 64px; bottom: 16px; display: flex; justify-content: space-between; font-size: 13px; color: #6d7872; }
-  table { width: 100%; border-collapse: collapse; font-size: 17px; background: #fff; border-radius: 14px; overflow: hidden; }
-  th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid #e3ded1; }
+  table { width: 100%; border-collapse: collapse; font-size: 17px; background: #f6f8f7; border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid #dfe6e3; }
   th { background: #0a5c4a; color: #fff; font-weight: 600; font-size: 15.5px; }
   tr:last-child td { border-bottom: 0; }
   td:first-child { font-weight: 700; width: 17%; }
@@ -54,30 +55,31 @@
 
 <section class="title">
   <h1>Nalam <span lang="ta" style="font-weight: 500; opacity: .85;">· நலம்</span></h1>
-  <p class="tag">The patient speaks once. Everyone after that reads it.</p>
-  <p>Voice check-in and prescriptions for small clinics in India, in Tamil and English. The patient answers the usual questions by speaking to a tablet at the front desk. The nurse and the doctor read those answers instead of asking again, and the doctor dictates the prescription instead of writing it.</p>
+  <p class="tag">Check-in and prescriptions by voice. A queue that keeps moving.</p>
+  <p>For small clinics in India, in Tamil and English. Patients answer the usual questions by speaking to a tablet at the front desk. The doctor reads their answers, then dictates the prescription instead of writing it. No typing, no extra staff.</p>
   <p class="links" id="links" hidden></p>
   <div class="foot"><span>Build for Bharat (Scaler × Wispr Flow) · Round 2 · Theme: Healthcare access</span><span>Solo entry · Prabhu · November 2026</span></div>
 </section>
 
 <section>
   <div class="kicker">1 · The problem</div>
-  <h1>In a small clinic, one visit is explained three times, and then written by hand.</h1>
-  <p class="lead">The patient tells the front desk what is wrong, tells the nurse again, and tells the doctor a third time. Nothing is recorded the first time, so nothing can be reused.</p>
+  <h1>A small clinic loses time at every step of a visit: at the desk, in the consulting room, and at the pharmacy counter.</h1>
+  <p class="lead">The same questions are asked at the front desk, by the nurse and by the doctor, because nothing is recorded the first time. Then the prescription is written by hand.</p>
   <div class="cols two">
     <div class="box">
       <h2>What it costs the clinic</h2>
       <ul>
-        <li>The doctor spends the start of every visit asking what the front desk already asked. An international review put the average primary-care consultation in India at about <strong>two minutes</strong> (BMJ Open, 2017).</li>
+        <li>The doctor spends the first minutes of every visit asking what reception already asked. An international review put the average primary-care consultation in India at about <strong>two minutes</strong> (BMJ Open, 2017).</li>
         <li>One person at the desk takes names, complaints and phone calls, so the queue backs up.</li>
-        <li>The prescription is written by hand after the consultation, or typed in later by someone else.</li>
+        <li>Prescriptions are handwritten, or typed in later by someone else, so the pharmacy calls back and patients get the dose wrong.</li>
       </ul>
     </div>
     <div class="box">
       <h2>What it costs the patient</h2>
       <ul>
-        <li>They repeat the same story three times, often while unwell, and often in a language the form is not written in.</li>
-        <li>They leave with a slip they cannot read. The pharmacist has to guess or call the clinic, and the dose is easy to get wrong.</li>
+        <li>They explain the same problem three times, often while unwell: at reception, to the nurse and to the doctor.</li>
+        <li>They wait longer, because the queue moves at the speed of one desk and one pen.</li>
+        <li>They leave with a prescription they cannot read.</li>
       </ul>
     </div>
   </div>
@@ -86,7 +88,7 @@
 
 <section>
   <div class="kicker">2 · The solution</div>
-  <h1>One visit, one record, four steps. Every step is spoken, not typed.</h1>
+  <h1>Every step of the visit is spoken, not typed, so the desk and the doctor keep moving.</h1>
   <div class="cols four">
     <div class="box">
       <div class="num">1</div>
@@ -114,7 +116,32 @@
 </section>
 
 <section>
-  <div class="kicker">3 · What is built</div>
+  <div class="kicker">3 · What the clinic gains</div>
+  <h1>Four changes to a clinic's day, with no typing and no new staff.</h1>
+  <div class="cols two">
+    <div class="box tint">
+      <h2>The desk keeps moving</h2>
+      <p>Patients check themselves in on a tablet, by voice, and get a token. The receptionist is free for phone calls and payments, and is called with one tap when a patient is stuck.</p>
+    </div>
+    <div class="box tint">
+      <h2>The doctor reads, not asks</h2>
+      <p>What the patient said, a short English summary and the nurse's readings are on screen before the patient sits down. The consultation starts at the follow-up questions.</p>
+    </div>
+    <div class="box tint">
+      <h2>No typing, no new staff</h2>
+      <p>The doctor dictates. Each medicine becomes one line to confirm. There is no handwriting to decipher and no data-entry step afterwards.</p>
+    </div>
+    <div class="box tint">
+      <h2>A prescription people follow</h2>
+      <p>Printed or shared as text, with morning, afternoon and night boxes and the instruction in Tamil. Fewer calls from the pharmacy, fewer wrong doses.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top: 14px;">These are the gains the design aims at. They have not been measured in a clinic yet; the first trial measures them.</p>
+  <div class="foot"><span>Nalam · pitch deck</span><span>4</span></div>
+</section>
+
+<section>
+  <div class="kicker">4 · What is built</div>
   <h1>A working prototype of the whole visit, which starts with one command and no keys.</h1>
   <div class="cols two">
     <div class="box tint">
@@ -138,11 +165,11 @@
       </ul>
     </div>
   </div>
-  <div class="foot"><span>Nalam · pitch deck</span><span>4</span></div>
+  <div class="foot"><span>Nalam · pitch deck</span><span>5</span></div>
 </section>
 
 <section>
-  <div class="kicker">4 · Users</div>
+  <div class="kicker">5 · Users</div>
   <h1>The clinic buys it. Four people use it, and none of them has to type.</h1>
   <div class="cols two">
     <div class="box sun">
@@ -166,11 +193,11 @@
       <p class="small" style="margin-top: 10px;">First market: Tamil-speaking clinics, starting in Coimbatore.</p>
     </div>
   </div>
-  <div class="foot"><span>Nalam · pitch deck</span><span>5</span></div>
+  <div class="foot"><span>Nalam · pitch deck</span><span>6</span></div>
 </section>
 
 <section>
-  <div class="kicker">5 · Market size</div>
+  <div class="kicker">6 · Market size</div>
   <h1>Private doctors and clinics treat the largest share of India's outpatients.</h1>
   <div class="cols two">
     <div class="box">
@@ -193,12 +220,12 @@
       <p class="small" style="margin-top: 10px;">The share of doctors in small clinics and the price are our assumptions and are the first things the pilot will test.</p>
     </div>
   </div>
-  <div class="foot"><span>Nalam · pitch deck</span><span>6</span></div>
+  <div class="foot"><span>Nalam · pitch deck</span><span>7</span></div>
 </section>
 
 <section>
-  <div class="kicker">6 · What exists</div>
-  <h1>Existing products start when the doctor starts talking. Nalam starts at the front desk.</h1>
+  <div class="kicker">7 · What exists</div>
+  <h1>Existing products help the doctor write. Nalam covers the whole visit, from the front desk to the prescription.</h1>
   <div class="cols two">
     <div class="box">
       <h2>Crowded: dictation for doctors</h2>
@@ -209,20 +236,20 @@
       <p class="small" style="margin-top: 8px;">These save the doctor typing time. They begin in the consulting room.</p>
     </div>
     <div class="box tint">
-      <h2>Thin: the patient's own words, captured once</h2>
+      <h2>Thin: the rest of the clinic's day</h2>
       <ul>
-        <li>Nalam begins at reception. The patient's answers are captured once, in their language, and carried to the nurse and the doctor.</li>
-        <li>It saves the doctor <strong>asking</strong> time as well as writing time, and saves the patient from repeating themselves.</li>
-        <li>It ends with something the patient can use: a prescription in their language.</li>
+        <li>Nalam begins at reception, where the queue forms. Check-in no longer waits for one person at the desk.</li>
+        <li>It saves the doctor <strong>asking</strong> time as well as writing time, because the answers are captured once and carried to the nurse and the doctor.</li>
+        <li>It ends with a prescription the patient and the pharmacist can read, so the visit does not come back as a phone call.</li>
       </ul>
       <p class="small" style="margin-top: 8px;">In a short search we found no established product in Indian clinics that takes the patient's history by voice at reception. Others may be building one.</p>
     </div>
   </div>
-  <div class="foot"><span>Nalam · pitch deck</span><span>7</span></div>
+  <div class="foot"><span>Nalam · pitch deck</span><span>8</span></div>
 </section>
 
 <section>
-  <div class="kicker">7 · Safety</div>
+  <div class="kicker">8 · Safety</div>
   <h1>Built to be careful: the app writes down what people say, and a person confirms it.</h1>
   <div class="cols three">
     <div class="box"><h2>No medical advice at intake</h2><p class="small">The questions are a fixed script. The app collects what the patient says and never comments on what the problem might be.</p></div>
@@ -232,11 +259,11 @@
     <div class="box"><h2>The app never suggests a medicine</h2><p class="small">A medicine name that is not in the doctor's own words is dropped and reported. A number the app had to repair is highlighted for checking.</p></div>
     <div class="box"><h2>Hold to talk</h2><p class="small">The app listens only while the button is held, so other voices in a waiting room are not picked up and recording is always deliberate.</p></div>
   </div>
-  <div class="foot"><span>Nalam · pitch deck</span><span>8</span></div>
+  <div class="foot"><span>Nalam · pitch deck</span><span>9</span></div>
 </section>
 
 <section>
-  <div class="kicker">8 · Dependencies</div>
+  <div class="kicker">9 · Dependencies</div>
   <h1>Nothing in the core flow depends on a paid service. Each one has a fallback that already works.</h1>
   <table>
     <tr><th>Depends on</th><th>Used for</th><th>If it gets costly</th><th>If it stops</th></tr>
@@ -246,11 +273,11 @@
     <tr><td>One small server</td><td>The shared demo copy that holds the keys.</td><td>Per-visitor limit and an off switch.</td><td>Every copy keeps working alone with the fallbacks above.</td></tr>
   </table>
   <p class="small" style="margin-top: 12px;"><strong>Cost today:</strong> we estimate about ₹3 for a visit done fully by voice, at list prices; the larger model reading the dictation is the biggest part. A test run of five patients, one fully by voice, came to about ₹6 on the app's own spend counter.</p>
-  <div class="foot"><span>Nalam · pitch deck</span><span>9</span></div>
+  <div class="foot"><span>Nalam · pitch deck</span><span>10</span></div>
 </section>
 
 <section>
-  <div class="kicker">9 · Launch plan</div>
+  <div class="kicker">10 · Launch plan</div>
   <h1>One clinic first, then ten, then Tamil Nadu.</h1>
   <div class="cols three">
     <div class="box">
@@ -286,11 +313,11 @@
     </div>
   </div>
   <p class="small" style="margin-top: 14px;"><strong>Price to test:</strong> ₹5 a visit, paid by the clinic, with the first month free. Against a cost of about ₹3 a visit today.</p>
-  <div class="foot"><span>Nalam · pitch deck</span><span>10</span></div>
+  <div class="foot"><span>Nalam · pitch deck</span><span>11</span></div>
 </section>
 
 <section>
-  <div class="kicker">10 · Risks and limits</div>
+  <div class="kicker">11 · Risks and limits</div>
   <h1>What could go wrong, and what the prototype does not yet do.</h1>
   <div class="cols two">
     <div class="box">
@@ -311,7 +338,7 @@
       </ul>
     </div>
   </div>
-  <div class="foot"><span>Nalam · pitch deck</span><span>11</span></div>
+  <div class="foot"><span>Nalam · pitch deck</span><span>12</span></div>
 </section>
 
 <section>
@@ -327,7 +354,7 @@
     <li><strong>Cost per visit, speeds and test counts:</strong> measured on the prototype in November 2026. The cost is the app's own estimate from the public price lists, not a bill.</li>
     <li><strong>Market estimate:</strong> our own arithmetic from the figures above. The assumptions are stated on the market size page.</li>
   </ul>
-  <div class="foot"><span>Nalam · pitch deck</span><span>12</span></div>
+  <div class="foot"><span>Nalam · pitch deck</span><span>13</span></div>
 </section>
 
 </body>

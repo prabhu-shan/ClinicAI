@@ -1,10 +1,10 @@
 # Nalam
 
-**The patient speaks once. Everyone after that reads it.**
+**Check-in and prescriptions by voice. A queue that keeps moving.**
 
 Nalam (நலம்) is Tamil for wellbeing. It is a voice-first prototype for small clinics in India, built for Build for Bharat (Scaler × Wispr Flow), Round 2, theme: Healthcare access.
 
-In a typical clinic visit the patient explains the same problem three times: at reception, to the nurse and to the doctor. Then the doctor writes the prescription by hand. Here the patient answers a few questions by voice at the front desk, in Tamil or English, and gets a token. If they say several things in one breath, the app sorts them and does not ask again. The doctor opens the token with the summary already there, dictates the diagnosis and medicines, checks what the app heard, and prints or shares a readable prescription with dosage instructions in the patient's language.
+A small clinic loses time at every step of a visit. The same questions are asked at reception, by the nurse and by the doctor, one person at the desk holds up the queue, and the prescription is written by hand. With Nalam the patient answers the usual questions by voice at a front-desk tablet, in Tamil or English, and gets a token. The nurse and the doctor read those answers instead of asking again. If they say several things in one breath, the app sorts them and does not ask again. The doctor opens the token with the summary already there, dictates the diagnosis and medicines, checks what the app heard, and prints or shares a readable prescription with dosage instructions in the patient's language.
 
 ## For the judges
 
