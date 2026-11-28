@@ -1,0 +1,1 @@
+["This is Lakshmi, fifty-two, with a fever for three days. In most small clinics she explains it three times: at the desk, to the nurse, and again to the doctor.",{"label":"","lang":"en","speaker":"shubh","pace":1}]

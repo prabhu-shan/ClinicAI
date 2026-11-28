@@ -1,0 +1,1 @@
+["The doctor does not start from the beginning. Her words, a short English summary and the readings are in front of him.",{"label":"","lang":"en","speaker":"shubh","pace":1}]

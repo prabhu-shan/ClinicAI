@@ -1,0 +1,1 @@
+["Here, she says it once, to a tablet at the front desk, in Tamil.",{"label":"","lang":"en","speaker":"shubh","pace":1}]

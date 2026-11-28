@@ -1,0 +1,1 @@
+["At the nurse's station, her answers are already on screen. The nurse only adds the readings, by voice.",{"label":"","lang":"en","speaker":"shubh","pace":1}]

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nalam · Clinic voice intake</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div id="top"></div>
+  <main class="page stack home">
+    <!-- Written for the person who runs the clinic: what gets faster, and that it happens by voice. -->
+    <section class="hero">
+      <div class="stack" style="gap: 18px;">
+        <span class="eyebrow"><span lang="ta">நலம்</span> · For small clinics · Tamil and English</span>
+        <h1><span>Check-in and prescriptions <em>by voice</em>.</span> <span>A queue that keeps moving.</span></h1>
+        <p class="lede">Patients answer the usual questions by speaking to a tablet at your front desk, in Tamil or English. The doctor reads their answers, then dictates the prescription instead of writing it. No typing, no extra staff.</p>
+        <div class="row" style="margin-top: 6px;">
+          <a class="button primary big" href="#try">Try it in two minutes <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="button big" href="/intake">Start patient intake</a>
+        </div>
+      </div>
+
+      <!-- A picture of one visit: what the patient says at the desk, what the doctor then reads,
+           and what the patient takes home. The Tamil is how patients actually speak, English words included. -->
+      <div class="flow" aria-hidden="true">
+        <div class="flow-step">
+          <span class="flow-label">The patient speaks, once</span>
+          <div class="flow-card">
+            <span class="bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span>
+            <div>
+              <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p lang="ta">"மூணு நாளா காய்ச்சல், இருமலும் இருக்கு. sugar இருக்கு, metformin சாப்பிடுறேன்."</p>
+            </div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-label">The doctor reads it, sorted</span>
+          <div class="flow-card">
+            <span class="tok">12</span>
+            <div>
+              <p><strong lang="ta">லட்சுமி</strong> <span class="muted">· 52 yrs</span></p>
+              <dl class="mini">
+                <dt>Problem</dt><dd lang="ta">மூணு நாளா காய்ச்சல், இருமலும் இருக்கு</dd>
+                <dt>How long</dt><dd lang="ta">மூணு நாளா</dd>
+                <dt>Other conditions</dt><dd lang="ta">sugar இருக்கு, metformin சாப்பிடுறேன்</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-label">The patient takes home</span>
+          <div class="flow-card">
+            <span class="rx-mark">℞</span>
+            <div>
+              <p><strong>Paracetamol 650</strong></p>
+              <div class="dose">
+                <div class="slots" lang="ta">
+                  <span class="slot on"><b>1</b><span>காலை</span></span>
+                  <span class="slot"><b>0</b><span>மதியம்</span></span>
+                  <span class="slot on"><b>1</b><span>இரவு</span></span>
+                </div>
+                <span class="chip food" lang="ta">உணவுக்குப் பிறகு</span>
+                <span class="chip off" lang="ta">5 நாட்கள்</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stack" aria-labelledby="today-title">
+      <h2 id="today-title">A clinic day today</h2>
+      <div class="pair">
+        <div class="card stack lead">
+          <h3><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V7l8-4 8 4v14"/><path d="M9 21v-5h6v5"/><path d="M12 8v4M10 10h4"/></svg></span> For the clinic</h3>
+          <ul class="points">
+            <li>The doctor spends the first minutes of every visit asking what reception already asked.</li>
+            <li>One person at the desk takes names, complaints and phone calls, so the queue backs up.</li>
+            <li>Prescriptions are handwritten, so the pharmacy calls back and patients get the dose wrong.</li>
+          </ul>
+        </div>
+        <div class="card stack">
+          <h3><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span> For the patient</h3>
+          <ul class="points">
+            <li>They explain the same problem three times: at reception, to the nurse and to the doctor.</li>
+            <li>They leave with a prescription they cannot read.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="stack" aria-labelledby="changes-title">
+      <h2 id="changes-title">What changes with Nalam</h2>
+      <div class="tiles">
+        <div class="tile"><span class="badge"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"/><path d="M9 4.5H6V21h12V4.5h-3"/><path d="M9 12h6M9 16h4"/></svg></span></span><strong>The doctor reads, not asks</strong><span class="muted">What the patient said is on screen before they sit down.</span></div>
+        <div class="tile"><span class="badge"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg></span></span><strong>The desk keeps moving</strong><span class="muted">Patients check themselves in on a tablet, by voice, and get a token.</span></div>
+        <div class="tile"><span class="badge"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span></span><strong>No typing, no new staff</strong><span class="muted">The doctor dictates. Each medicine becomes one line to confirm.</span></div>
+        <div class="tile"><span class="badge"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span></span><strong>A prescription people follow</strong><span class="muted">Printed or sent on WhatsApp, with morning, afternoon and night boxes in Tamil.</span></div>
+      </div>
+    </section>
+
+    <section class="stack" id="try" aria-labelledby="try-title">
+      <h2 id="try-title">Try it in two minutes</h2>
+      <p class="muted">Hold the round button and speak, or use the "type instead" box. Each step opens the next.</p>
+      <div class="doors">
+        <a class="door main" href="/intake">
+          <span class="badge"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span></span>
+          <span class="step">Step 1 · Front desk</span>
+          <strong>Be the patient</strong>
+          <span class="say">"I am Meena, 38, headache and vomiting since last night, I took a Crocin."</span>
+          <span class="muted">One sentence fills four answers. Then try saying "chest pain".</span>
+          <span class="go">Open patient intake <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a>
+        <a class="door" href="/nurse">
+          <span class="badge"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span></span>
+          <span class="step">Step 2 · Optional</span>
+          <strong>Be the nurse</strong>
+          <span class="say">"BP 130 over 85, temperature 100.2, weight 68."</span>
+          <span class="muted">The readings appear on the doctor's screen.</span>
+          <span class="go">Open nurse <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a>
+        <a class="door" href="/doctor">
+          <span class="badge"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"/><path d="M9 4.5H6V21h12V4.5h-3"/><path d="M9 12h6M9 16h4"/></svg></span></span>
+          <span class="step">Step 3 · Consulting room</span>
+          <strong>Be the doctor</strong>
+          <span class="say">"Viral fever, paracetamol 650, one zero one after food, five days."</span>
+          <span class="muted">Confirm the line, switch the advice to Tamil, then print or share.</span>
+          <span class="go">Open doctor <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="stack" aria-labelledby="care-title">
+      <h2 id="care-title">Built to be careful</h2>
+      <div class="tiles">
+        <div class="tile care"><span class="badge"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9.5 8.5l5 4M14.5 8.5l-5 4"/></svg></span></span><span>No medical advice at the front desk. It only writes down what the patient says.</span></div>
+        <div class="tile care"><span class="badge"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span></span><span>Chest pain or trouble breathing alerts your staff at once.</span></div>
+        <div class="tile care"><span class="badge"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span></span><span>The doctor confirms every medicine line. The app never suggests one.</span></div>
+        <div class="tile care"><span class="badge"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/></svg></span></span><span>If the speech or AI service stops, the clinic keeps working on the browser's speech and built-in rules.</span></div>
+      </div>
+    </section>
+
+    <section class="card stack">
+      <h3>Running now for <span id="clinic">&nbsp;</span></h3>
+      <div class="row" id="status"><span class="muted">Checking…</span></div>
+      <p class="muted small">Nalam starts with no keys or setup. <a href="/lab">Speech test</a>: compare how each speech service hears Tamil and mixed Tamil-English.</p>
+    </section>
+  </main>
+
+  <script type="module">
+    import { getConfig, browserCanListen } from '/voice.js'
+    import { h, topbar } from '/common.js'
+    document.getElementById('top').replaceWith(topbar('/'))
+    const config = await getConfig()
+    document.getElementById('clinic').textContent = config.clinicName
+    const chip = (on, text) => h('span', { class: on ? 'chip state' : 'chip state off' }, text)
+    const via = { key: '', shared: ' (shared demo service)' }
+    document.getElementById('status').replaceChildren(
+      config.sarvam
+        ? chip(true, `Listening and speaking: Sarvam${via[config.speechVia]}`)
+        : chip(browserCanListen(), browserCanListen() ? "Listening and speaking: the browser's own speech" : 'This browser cannot listen: typing only'),
+      config.ai
+        ? chip(true, `Understanding answers and dictation: Claude${via[config.aiVia]}`)
+        : chip(false, 'Understanding answers and dictation: built-in rules'),
+    )
+  </script>
+</body>
+</html>

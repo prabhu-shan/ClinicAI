@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nalam · Doctor</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div id="top"></div>
+  <main class="page stack">
+    <div id="alerts" class="stack"></div>
+    <div class="staff">
+      <aside class="card stack">
+        <h2>Today's tokens</h2>
+        <div id="queue" class="queue"></div>
+        <button type="button" class="quiet" id="sample">Add a sample patient</button>
+      </aside>
+      <div class="stack">
+        <div id="patient"><p class="card empty muted">Choose a token to read what the patient said.</p></div>
+        <div id="rx" class="stack"></div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/doctor.js"></script>
+</body>
+</html>

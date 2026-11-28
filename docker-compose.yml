@@ -1,0 +1,28 @@
+# Start with:  docker compose up --build
+# Then open:   http://localhost:3000
+#
+# No keys are needed. With the keys empty, speech and AI come from the shared demo
+# service if it can be reached, else from the browser's speech and the built-in rules.
+# See .env.example for what each setting does.
+services:
+  app:
+    build: .
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      CLINIC_NAME: ${CLINIC_NAME:-Demo Clinic}
+      CLINIC_TZ: ${CLINIC_TZ:-Asia/Kolkata}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      SHARED_AI_URL: ${SHARED_AI_URL:-}
+      DAILY_BUDGET_RUPEES: ${DAILY_BUDGET_RUPEES:-100}
+      VISITOR_DAILY_CALLS: ${VISITOR_DAILY_CALLS:-300}
+      PAID_SERVICES: ${PAID_SERVICES:-on}
+      SHARE_KEYS: ${SHARE_KEYS:-off}
+      TRUST_PROXY: ${TRUST_PROXY:-}
+    volumes:
+      - clinic-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  clinic-data:

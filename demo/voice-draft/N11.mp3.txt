@@ -1,0 +1,1 @@
+["She spoke once. Nobody asked twice. That is Nalam: check-in and prescriptions by voice.",{"label":"","lang":"en","speaker":"shubh","pace":1}]

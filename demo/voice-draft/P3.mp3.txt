@@ -1,0 +1,1 @@
+["ஆமா, சரி.",{"label":"Patient","lang":"ta","speaker":"ritu","pace":1}]

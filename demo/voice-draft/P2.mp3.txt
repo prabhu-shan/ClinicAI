@@ -1,0 +1,1 @@
+["இல்ல, அலர்ஜி எதுவும் இல்ல.",{"label":"Patient","lang":"ta","speaker":"ritu","pace":1}]

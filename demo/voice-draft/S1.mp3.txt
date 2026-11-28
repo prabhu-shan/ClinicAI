@@ -1,0 +1,1 @@
+["BP 130 over 85, temperature 100.2, weight 68.",{"label":"👩🏽‍⚕️ Nurse","lang":"en","speaker":"priya","pace":1.05}]

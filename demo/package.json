@@ -1,0 +1,9 @@
+{
+  "name": "nalam-demo-video",
+  "private": true,
+  "type": "module",
+  "description": "Records the demo video by driving the real app. Not part of the app.",
+  "dependencies": {
+    "playwright": "^1.64.0"
+  }
+}

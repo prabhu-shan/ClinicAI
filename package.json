@@ -1,0 +1,20 @@
+{
+  "name": "nalam",
+  "version": "0.1.0",
+  "description": "Voice-first clinic visit: the patient speaks once, everyone after that reads it.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "express": "^4.22.3",
+    "zod": "^4.6.7"
+  }
+}

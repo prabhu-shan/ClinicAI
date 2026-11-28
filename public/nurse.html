@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nalam · Nurse</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div id="top"></div>
+  <main class="page stack">
+    <div id="alerts" class="stack"></div>
+    <div class="staff">
+      <aside class="card stack">
+        <h2>Today's tokens</h2>
+        <div id="queue" class="queue"></div>
+      </aside>
+      <div class="stack">
+        <div id="patient"><p class="card empty muted">Choose a token to add readings.</p></div>
+        <div id="readings"></div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/nurse.js"></script>
+</body>
+</html>

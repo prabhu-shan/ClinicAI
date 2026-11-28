@@ -1,0 +1,1 @@
+["If she needs help, one tap calls the receptionist. And if a patient says chest pain, staff are alerted at once.",{"label":"","lang":"en","speaker":"shubh","pace":1}]

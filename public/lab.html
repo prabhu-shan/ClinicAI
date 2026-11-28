@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nalam · Speech test</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div id="top"></div>
+  <main class="page stack">
+    <div class="stack" style="gap: 6px;">
+      <h1>Speech test</h1>
+      <p class="muted">Say the same sentence a real patient or doctor would, and compare what each speech service hears. Use this to choose the service before recording the demo.</p>
+    </div>
+
+    <section class="card stack">
+      <h2>Listening</h2>
+      <div class="row">
+        <label style="width: 300px; max-width: 100%;">Language spoken
+          <select id="lang">
+            <option value="ta">Tamil, or Tamil mixed with English</option>
+            <option value="en">English (doctor dictation)</option>
+          </select>
+        </label>
+        <button type="button" class="ptt small" id="talk"></button>
+        <p class="muted small" style="flex: 1; min-width: 200px;">Hold the button, speak, then let go. Both services listen to the same words. Try: "ரெண்டு நாளா fever இருக்கு, tablet சாப்பிட்டேன்" or "paracetamol 650 three times a day after food five days".</p>
+      </div>
+      <div class="log-wrap">
+        <table class="log">
+          <thead><tr><th style="width: 3ch;">#</th><th>Browser built-in (no key)</th><th>Sarvam <span id="sarvam-state"></span></th></tr></thead>
+          <tbody id="log"><tr><td colspan="3" class="muted">Nothing recorded yet.</td></tr></tbody>
+        </table>
+      </div>
+      <fieldset class="choice">
+        <legend>Use on the patient, nurse and doctor screens (saved on this device)</legend>
+        <div class="row">
+          <label class="radio"><input type="radio" name="stt" value="browser"> Browser built-in</label>
+          <label class="radio"><input type="radio" name="stt" value="server"> Sarvam</label>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="card stack">
+      <h2>Speaking</h2>
+      <label>Line to speak
+        <input id="line" value="இன்று என்ன பிரச்சனைக்காக வந்திருக்கிறீர்கள்?" lang="ta">
+      </label>
+      <div class="row">
+        <button type="button" id="play-browser">Play with the browser voice</button>
+        <button type="button" id="play-sarvam">Play with the Sarvam voice</button>
+        <span class="muted small" id="voice-status" role="status"></span>
+      </div>
+      <fieldset class="choice">
+        <legend>Voice for the patient screen (saved on this device)</legend>
+        <div class="row">
+          <label class="radio"><input type="radio" name="tts" value="browser"> Browser voice</label>
+          <label class="radio"><input type="radio" name="tts" value="server"> Sarvam voice</label>
+        </div>
+        <p class="muted small" id="clip-note" style="margin-top: 8px;"></p>
+      </fieldset>
+    </section>
+  </main>
+  <script type="module" src="/lab.js"></script>
+</body>
+</html>

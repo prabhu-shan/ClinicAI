@@ -1,0 +1,1 @@
+["Viral fever. Paracetamol 650, one zero one, after food, five days. Cetirizine 10 milligrams, at night, three days.",{"label":"👨🏽‍⚕️ Doctor","lang":"en","speaker":"rahul","pace":0.95}]

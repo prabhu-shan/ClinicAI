@@ -1,0 +1,30 @@
+# The hosted copy: the one that holds the keys and shares them with keyless copies.
+# Not needed to try the app; for that, use the docker-compose.yml in the folder above.
+#
+# Start or update, from the repository folder on the server:
+#   docker compose -f deploy/docker-compose.yml up -d --build
+#
+# The keys and the daily budget are read from .env in the repository folder, which is
+# never committed. The app listens on this machine only (127.0.0.1:3210); the web
+# server in front of it (deploy/nginx.conf) adds the public address and HTTPS.
+name: nalam
+
+services:
+  app:
+    build: ..
+    ports:
+      - "127.0.0.1:3210:3000"
+    env_file:
+      - ../.env
+    environment:
+      PORT: 3000
+      # Let keyless copies use this copy's keys, within the limits in server/limits.js.
+      SHARE_KEYS: "on"
+      # One proxy (nginx) sits in front, so limits see each visitor's own address.
+      TRUST_PROXY: "1"
+    volumes:
+      - nalam-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  nalam-data:

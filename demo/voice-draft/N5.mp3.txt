@@ -1,0 +1,1 @@
+["It reads everything back. She says yes, and gets her token.",{"label":"","lang":"en","speaker":"shubh","pace":1}]

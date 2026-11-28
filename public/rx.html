@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nalam · Prescription</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div id="top"></div>
+  <div class="toolbar no-print">
+    <div class="row">
+      <button type="button" class="primary" id="print"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg></span>Print</button>
+      <button type="button" id="share"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></span>Send on WhatsApp</button>
+      <button type="button" id="copy"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span>Copy as text</button>
+      <a class="button quiet" id="back" href="/doctor">Back to the doctor screen</a>
+      <a class="button quiet" href="/intake">Next patient</a>
+      <span class="muted small" id="status" role="status"></span>
+    </div>
+  </div>
+  <article class="sheet" id="sheet"><p class="muted">Loading…</p></article>
+  <script type="module" src="/rx.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+["It asks one question at a time, and listens only while she holds the button, so other voices in the room are not picked up.",{"label":"","lang":"en","speaker":"shubh","pace":1}]

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nalam · Patient intake</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="kiosk">
+    <header class="kiosk-top">
+      <span class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#0a5c4a"/><path fill="#fff" d="M16 26S5.5 19.5 5.5 12.5C5.5 9.2 8 7 10.8 7c2.1 0 4.1 1.1 5.2 3 1.1-1.9 3.1-3 5.2-3 2.8 0 5.3 2.2 5.3 5.5C26.5 19.5 16 26 16 26z"/><g fill="none" stroke="#0a5c4a" stroke-width="1.9" stroke-linecap="round"><path d="M9.6 13.6v2.4M12.8 12.2v5.3M19.2 12.2v5.3M22.4 13.6v2.400"/><path d="M16 12v7.6" stroke="#f2ab27"/></g></svg><span id="clinic-name"></span></span>
+      <div class="row">
+        <div class="steps" id="steps" aria-hidden="true" hidden></div>
+        <!-- For someone trying the app out. Hidden on a real kiosk: open /intake?kiosk=1 once. -->
+        <a class="button quiet" id="all-screens" href="/" hidden>All screens</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. Choose a language -->
+      <section id="screen-lang" class="stack" style="justify-items: center; gap: 22px;">
+        <p class="question">வணக்கம். Welcome.</p>
+        <p class="muted" style="font-size: 1.2rem;">உங்கள் மொழியைத் தேர்ந்தெடுங்கள் · Choose your language</p>
+        <div class="lang-choice">
+          <button type="button" class="lang-card" data-lang="ta" lang="ta"><span class="glyph" aria-hidden="true">அ</span>தமிழ்</button>
+          <button type="button" class="lang-card" data-lang="en" lang="en"><span class="glyph" aria-hidden="true">A</span>English</button>
+        </div>
+      </section>
+
+      <!-- 2. One question at a time -->
+      <section id="screen-ask" class="stack" style="justify-items: center; gap: 20px;" hidden>
+        <p class="question" id="question" aria-live="polite"></p>
+        <p class="heard" id="heard" aria-live="polite"></p>
+        <button type="button" class="ptt" id="talk" style="margin: 18px 0;"></button>
+        <p class="muted" id="hint"></p>
+        <details class="type-instead">
+          <summary id="type-label"></summary>
+          <form id="type-form">
+            <input id="type-input" autocomplete="off" aria-labelledby="type-label">
+            <button type="submit" class="primary" id="type-send"></button>
+          </form>
+        </details>
+      </section>
+
+      <!-- 3. Read back and confirm -->
+      <section id="screen-confirm" class="stack" style="justify-items: center; gap: 18px;" hidden>
+        <p class="question" id="confirm-title"></p>
+        <div class="readback" id="readback"></div>
+        <p class="heard" id="heard-confirm" aria-live="polite"></p>
+        <div class="row dock">
+          <button type="button" class="ptt small" id="talk-confirm"></button>
+          <button type="button" class="primary big" id="yes"></button>
+          <button type="button" class="big" id="change"></button>
+        </div>
+      </section>
+
+      <!-- 4. Token -->
+      <section id="screen-token" class="stack" style="justify-items: center; gap: 20px;" hidden>
+        <div class="ticket" id="ticket">
+          <p class="ticket-head" id="token-label"></p>
+          <p class="token-number" id="token-number"></p>
+          <p class="ticket-line" id="token-line"></p>
+        </div>
+        <button type="button" id="next-patient"></button>
+        <!-- The way on to the staff screens for someone trying the app out. Hidden on a real kiosk. -->
+        <div class="review" id="review" lang="en" hidden>
+          <p><strong>Trying the app out?</strong> <span id="review-line"></span></p>
+          <div class="row" style="justify-content: center;">
+            <a class="button primary" id="review-nurse" href="/nurse">Continue as the nurse</a>
+            <a class="button" id="review-doctor" href="/doctor">Skip to the doctor</a>
+          </div>
+        </div>
+      </section>
+
+      <p class="note warn" id="notice" role="status" hidden></p>
+    </main>
+
+    <footer>
+      <button type="button" class="help" id="help"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span id="help-label"></span></button>
+      <button type="button" class="quiet" id="restart"></button>
+    </footer>
+  </div>
+
+  <script type="module" src="/intake.js"></script>
+</body>
+</html>
