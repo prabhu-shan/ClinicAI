@@ -9,7 +9,7 @@ import { chromium } from 'playwright'
 
 const LINKS = {
   'Code': 'https://github.com/prabhu-shan/ClinicAI',
-  'Demo video': '',
+  'Demo video': 'https://youtu.be/61_ZLIyB9Ww',
   'Live demo': 'https://nalam.kansovhq.com',
 }
 
@@ -21,7 +21,7 @@ await page.evaluate((links) => {
   const shown = Object.entries(links).filter(([, url]) => url)
   const line = document.querySelector('#links')
   line.hidden = !shown.length
-  line.innerHTML = shown.map(([name, url]) => `<b>${name}:</b> ${url}`).join(' &nbsp;·&nbsp; ')
+  line.innerHTML = shown.map(([name, url]) => `<b>${name}:</b> ${url}`).join('<br>')
 }, LINKS)
 await page.evaluate(() => document.fonts.ready)
 
