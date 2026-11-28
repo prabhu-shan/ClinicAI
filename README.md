@@ -16,6 +16,8 @@ A small clinic loses time at every step of a visit. The same questions are asked
 ## Start it
 
 ```bash
+git clone https://github.com/prabhu-shan/ClinicAI.git
+cd ClinicAI
 docker compose up --build
 ```
 

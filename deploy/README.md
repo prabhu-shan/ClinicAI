@@ -21,7 +21,7 @@ The server runs other sites too, so Nalam follows the same pattern as they do:
    ```
 
    ```bash
-   sudo mkdir -p /opt/nalam/app /opt/nalam/data && sudo git clone <this repository's address> /opt/nalam/app
+   sudo mkdir -p /opt/nalam/app /opt/nalam/data && sudo git clone https://github.com/prabhu-shan/ClinicAI.git /opt/nalam/app
    ```
 
    ```bash

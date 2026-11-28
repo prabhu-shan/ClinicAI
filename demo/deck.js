@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
 
 const LINKS = {
-  'Code': '',
+  'Code': 'https://github.com/prabhu-shan/ClinicAI',
   'Demo video': '',
   'Live demo': 'https://nalam.kansovhq.com',
 }
