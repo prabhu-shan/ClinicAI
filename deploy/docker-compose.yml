@@ -1,11 +1,12 @@
-# The hosted copy: the one that holds the keys and shares them with keyless copies.
+# The hosted copy with Docker: the one that holds the keys and shares them with keyless copies.
+# (The copy at nalam.kansovhq.com runs without Docker, from deploy/nalam.service.)
 # Not needed to try the app; for that, use the docker-compose.yml in the folder above.
 #
 # Start or update, from the repository folder on the server:
 #   docker compose -f deploy/docker-compose.yml up -d --build
 #
 # The keys and the daily budget are read from .env in the repository folder, which is
-# never committed. The app listens on this machine only (127.0.0.1:3210); the web
+# never committed. The app listens on this machine only (127.0.0.1:4410); the web
 # server in front of it (deploy/nginx.conf) adds the public address and HTTPS.
 name: nalam
 
@@ -13,7 +14,7 @@ services:
   app:
     build: ..
     ports:
-      - "127.0.0.1:3210:3000"
+      - "127.0.0.1:4410:3000"
     env_file:
       - ../.env
     environment:

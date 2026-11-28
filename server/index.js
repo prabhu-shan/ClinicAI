@@ -357,7 +357,8 @@ app.use((error, req, res, next) => {
   res.status(error.status || 500).json({ error: 'Something went wrong on the server.' })
 })
 
-app.listen(PORT, async () => {
+// HOST=127.0.0.1 keeps the app reachable only through a web server on the same machine.
+app.listen(PORT, process.env.HOST || undefined, async () => {
   const how = { key: 'on, with this copy\'s own key', shared: `on, through the shared demo service at ${sharedUrl()}` }
   const { ai, speech } = await services.availability()
   const { budgetRupees, off } = usage()

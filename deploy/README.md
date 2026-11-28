@@ -4,39 +4,46 @@ You do not need this to try Nalam. `docker compose up --build` in the folder abo
 
 This folder is for the one hosted copy at <https://nalam.kansovhq.com>. It holds the Sarvam and Claude keys, serves the live demo, and does the speech and AI jobs for copies that were started with no keys.
 
-## What the server needs
+## How it runs
 
-- Docker with the compose plugin.
-- nginx and certbot. The app is published on `127.0.0.1:3210` only; nginx gives it the public address and HTTPS.
-- A DNS `A` record for `nalam.kansovhq.com` pointing at the server.
+The server runs other sites too, so Nalam follows the same pattern as they do:
+
+- **The app:** Node, as a systemd service ([nalam.service](nalam.service)), listening on `127.0.0.1:4410` only, under its own user with write access to its data folder and nothing else.
+- **The public address and HTTPS:** an nginx site ([nginx.conf](nginx.conf)) in front of it, with a certificate from certbot.
+- **Settings:** `/opt/nalam/.env`, readable only by the service. It is never committed.
 
 ## Set it up
 
-1. Get the code onto the server and go into its folder.
+1. Put the code in `/opt/nalam/app` and install its packages.
 
    ```bash
-   git clone <this repository's address> nalam && cd nalam
+   sudo useradd --system --home /opt/nalam --shell /usr/sbin/nologin nalam
    ```
 
-2. Create `.env` in that folder. It stays on the server and is never committed.
+   ```bash
+   sudo mkdir -p /opt/nalam/app /opt/nalam/data && sudo git clone <this repository's address> /opt/nalam/app
+   ```
 
    ```bash
-   CLINIC_NAME=Demo Clinic
+   cd /opt/nalam/app && sudo npm ci --omit=dev && sudo chown -R nalam:nalam /opt/nalam/data
+   ```
+
+2. Create `/opt/nalam/.env`, then make it private (`chmod 600`, owned by `nalam`).
+
+   ```bash
+   CLINIC_NAME=Nalam Demo Clinic
+   PORT=4410
+   HOST=127.0.0.1
+   DATA_DIR=/opt/nalam/data
    ANTHROPIC_API_KEY=...
    SARVAM_API_KEY=...
+   SHARE_KEYS=on
+   TRUST_PROXY=1
    DAILY_BUDGET_RUPEES=500
    VISITOR_DAILY_CALLS=300
    ```
 
-   ```bash
-   chmod 600 .env
-   ```
-
-3. Start the app.
-
-   ```bash
-   docker compose -f deploy/docker-compose.yml up -d --build
-   ```
+3. Start the service. The commands are at the top of [nalam.service](nalam.service).
 
 4. Add the nginx site and HTTPS. The commands are at the top of [nginx.conf](nginx.conf).
 
@@ -52,13 +59,16 @@ This folder is for the one hosted copy at <https://nalam.kansovhq.com>. It holds
 
 | To do this | Do this on the server |
 |---|---|
-| Update to the latest code | `git pull`, then the start command from step 3 |
-| See what it is doing | `docker compose -f deploy/docker-compose.yml logs -f` |
-| Stop every paid call at once | Add `PAID_SERVICES=off` to `.env`, then the start command from step 3 |
-| Change the daily budget | Change `DAILY_BUDGET_RUPEES` in `.env`, then the start command from step 3 |
-| Replace a key | Change it in `.env`, then the start command from step 3 |
-| Clear the demo visits and today's count | `docker compose -f deploy/docker-compose.yml down -v`, then the start command from step 3 |
+| See what it is doing | `journalctl -u nalam -f` |
+| Restart after changing code or `.env` | `sudo systemctl restart nalam` |
+| Stop every paid call at once | Add `PAID_SERVICES=off` to `.env`, then restart |
+| Change the daily budget | Change `DAILY_BUDGET_RUPEES` in `.env`, then restart |
+| Clear the demo visits and today's count | Stop the service, delete the files in `/opt/nalam/data`, start it |
 
 When the budget for the day is used up, the hosted copy and every keyless copy drop to browser speech and the built-in rules until the next day, and say so on the home screen.
 
 The live demo has no logins, so anyone who opens it can see the visits entered there. Use made-up patients only.
+
+## With Docker instead
+
+On a server that has Docker, [docker-compose.yml](docker-compose.yml) runs the same thing in a container on the same port: `docker compose -f deploy/docker-compose.yml up -d --build`, with `.env` in the repository folder.

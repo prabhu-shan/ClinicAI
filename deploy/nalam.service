@@ -1,0 +1,30 @@
+# systemd unit for the hosted copy of Nalam (the server has Node 20 or newer, no Docker).
+#
+#   sudo cp deploy/nalam.service /etc/systemd/system/nalam.service
+#   sudo systemctl daemon-reload && sudo systemctl enable --now nalam
+#
+# The code lives in /opt/nalam/app, the keys and settings in /opt/nalam/.env (never
+# committed), and visits and the spend counter in /opt/nalam/data.
+[Unit]
+Description=Nalam: voice check-in and prescriptions (hosted copy)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=nalam
+Group=nalam
+WorkingDirectory=/opt/nalam/app
+EnvironmentFile=/opt/nalam/.env
+ExecStart=/usr/bin/node server/index.js
+Restart=on-failure
+RestartSec=3
+# The app needs to write only its data folder.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/nalam/data
+MemoryMax=400M
+
+[Install]
+WantedBy=multi-user.target
