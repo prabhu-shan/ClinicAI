@@ -6,6 +6,12 @@ Nalam (நலம்) is Tamil for wellbeing. It is a voice-first prototype for s
 
 In a typical clinic visit the patient explains the same problem three times: at reception, to the nurse and to the doctor. Then the doctor writes the prescription by hand. Here the patient answers a few questions by voice at the front desk, in Tamil or English, and gets a token. If they say several things in one breath, the app sorts them and does not ask again. The doctor opens the token with the summary already there, dictates the diagnosis and medicines, checks what the app heard, and prints or shares a readable prescription with dosage instructions in the patient's language.
 
+## For the judges
+
+- **Pitch deck:** [docs/pitch-deck.pdf](docs/pitch-deck.pdf)
+- **Demo video script,** and what in the video is real and what is staged: [docs/demo-script.md](docs/demo-script.md)
+- **Start the app:** the one command below. No keys are needed.
+
 ## Start it
 
 ```bash

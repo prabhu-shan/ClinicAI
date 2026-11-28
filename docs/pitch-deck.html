@@ -1,0 +1,334 @@
+<!doctype html>
+<!-- The pitch deck. Rendered to docs/pitch-deck.pdf by demo/deck.js (one section = one page).
+     Everything is real text, so it can be read, searched and copied in the PDF. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nalam: pitch deck</title>
+<style>
+  @font-face { font-family: "Anek Tamil"; src: url("../public/fonts/anek-tamil-tamil.woff2") format("woff2"); font-weight: 100 800; unicode-range: U+0964-0965, U+0B82-0BFA, U+200C-200D, U+20B9, U+25CC; }
+  @font-face { font-family: "Anek Tamil"; src: url("../public/fonts/anek-tamil-latin.woff2") format("woff2"); font-weight: 100 800; }
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Anek Tamil", system-ui, sans-serif; color: #17211d; font-size: 20px; line-height: 1.38; }
+  section { width: 1280px; height: 720px; padding: 46px 64px 40px; background: #f7f4ec; position: relative; page-break-after: always; overflow: hidden; display: flex; flex-direction: column; }
+  section::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: #0a5c4a; }
+  .kicker { font-size: 15px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #0a5c4a; margin-bottom: 6px; }
+  h1 { font-size: 38px; line-height: 1.15; font-weight: 700; margin-bottom: 18px; max-width: 1050px; }
+  h2 { font-size: 21px; font-weight: 700; margin-bottom: 6px; color: #0a5c4a; }
+  p + p { margin-top: 10px; }
+  ul { padding-left: 22px; }
+  li { margin: 5px 0; }
+  li::marker { color: #0a5c4a; }
+  strong { font-weight: 700; }
+  .cols { display: grid; gap: 22px; align-content: start; }
+  .two { grid-template-columns: 1fr 1fr; }
+  .three { grid-template-columns: repeat(3, 1fr); }
+  .four { grid-template-columns: repeat(4, 1fr); }
+  .box { background: #fff; border: 1px solid #e3ded1; border-radius: 16px; padding: 18px 20px; }
+  .box.tint { background: #e9f3ef; border-color: #cfe3db; }
+  .box.sun { background: #fdf3dc; border-color: #f1dca9; }
+  .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #0a5c4a; color: #fff; font-weight: 700; font-size: 18px; margin-bottom: 8px; }
+  .lead { font-size: 23px; max-width: 1080px; margin-bottom: 16px; }
+  .small { font-size: 16.5px; color: #47544e; }
+  .foot { position: absolute; left: 64px; right: 64px; bottom: 16px; display: flex; justify-content: space-between; font-size: 13px; color: #6d7872; }
+  table { width: 100%; border-collapse: collapse; font-size: 17px; background: #fff; border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid #e3ded1; }
+  th { background: #0a5c4a; color: #fff; font-weight: 600; font-size: 15.5px; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 700; width: 17%; }
+  .big { font-size: 36px; font-weight: 700; color: #0a5c4a; line-height: 1.1; }
+  .title { justify-content: center; background: #0b3d32; color: #fff; }
+  .title::before { background: #f2ab27; }
+  .title h1 { font-size: 74px; margin-bottom: 6px; }
+  .title .tag { font-size: 34px; font-weight: 500; color: #ffe2a6; margin-bottom: 26px; max-width: 1000px; line-height: 1.25; }
+  .title p { font-size: 22px; color: #d8ece4; max-width: 980px; }
+  .title .links { margin-top: 26px; font-size: 19px; color: #fff; }
+  .title .links b { color: #f2c466; font-weight: 600; }
+  .title .foot { color: #a9c4ba; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.86em; background: #e9f3ef; padding: 1px 6px; border-radius: 6px; }
+  .src li { font-size: 15px; margin: 4px 0; word-break: break-word; }
+</style>
+</head>
+<body>
+
+<section class="title">
+  <h1>Nalam <span lang="ta" style="font-weight: 500; opacity: .85;">· நலம்</span></h1>
+  <p class="tag">The patient speaks once. Everyone after that reads it.</p>
+  <p>Voice check-in and prescriptions for small clinics in India, in Tamil and English. The patient answers the usual questions by speaking to a tablet at the front desk. The nurse and the doctor read those answers instead of asking again, and the doctor dictates the prescription instead of writing it.</p>
+  <p class="links" id="links" hidden></p>
+  <div class="foot"><span>Build for Bharat (Scaler × Wispr Flow) · Round 2 · Theme: Healthcare access</span><span>Solo entry · Prabhu · November 2026</span></div>
+</section>
+
+<section>
+  <div class="kicker">1 · The problem</div>
+  <h1>In a small clinic, one visit is explained three times, and then written by hand.</h1>
+  <p class="lead">The patient tells the front desk what is wrong, tells the nurse again, and tells the doctor a third time. Nothing is recorded the first time, so nothing can be reused.</p>
+  <div class="cols two">
+    <div class="box">
+      <h2>What it costs the clinic</h2>
+      <ul>
+        <li>The doctor spends the start of every visit asking what the front desk already asked. An international review put the average primary-care consultation in India at about <strong>two minutes</strong> (BMJ Open, 2017).</li>
+        <li>One person at the desk takes names, complaints and phone calls, so the queue backs up.</li>
+        <li>The prescription is written by hand after the consultation, or typed in later by someone else.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>What it costs the patient</h2>
+      <ul>
+        <li>They repeat the same story three times, often while unwell, and often in a language the form is not written in.</li>
+        <li>They leave with a slip they cannot read. The pharmacist has to guess or call the clinic, and the dose is easy to get wrong.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Nalam · pitch deck</span><span>2</span></div>
+</section>
+
+<section>
+  <div class="kicker">2 · The solution</div>
+  <h1>One visit, one record, four steps. Every step is spoken, not typed.</h1>
+  <div class="cols four">
+    <div class="box">
+      <div class="num">1</div>
+      <h2>Front desk</h2>
+      <p class="small">A tablet asks the usual questions aloud, in Tamil or English, one at a time: name, age, the problem, how long, other conditions, allergies. It listens only while the patient holds the button, reads the answers back, and gives a token.</p>
+    </div>
+    <div class="box">
+      <div class="num">2</div>
+      <h2>Nurse</h2>
+      <p class="small">The patient's answers are already on the nurse's screen. The nurse only adds the readings, by saying them: "BP 130 over 85, temperature 100.2, weight 68".</p>
+    </div>
+    <div class="box">
+      <div class="num">3</div>
+      <h2>Doctor</h2>
+      <p class="small">The doctor opens the token and reads the patient's own words, a short English summary and the readings. Then the doctor dictates. Each medicine becomes one line: morning, afternoon, night, before or after food, and for how long. The doctor confirms every line.</p>
+    </div>
+    <div class="box">
+      <div class="num">4</div>
+      <h2>Prescription</h2>
+      <p class="small">A readable prescription is printed or shared as text. Each medicine shows the 1-0-1 boxes pharmacists know, with the instruction in the patient's language and in English.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top: 14px;">If a patient needs help, one tap calls the receptionist. If a patient mentions chest pain or trouble breathing, the token is marked urgent and staff screens show an alert.</p>
+  <div class="foot"><span>Nalam · pitch deck</span><span>3</span></div>
+</section>
+
+<section>
+  <div class="kicker">3 · What is built</div>
+  <h1>A working prototype of the whole visit, which starts with one command and no keys.</h1>
+  <div class="cols two">
+    <div class="box tint">
+      <h2>Works today</h2>
+      <ul>
+        <li>The full flow by voice in Tamil and English: intake, token, nurse readings, doctor dictation, printed prescription. The demo video is recorded from the running app.</li>
+        <li>Starts with <code>docker compose up --build</code>. No key or account is needed to see every screen and finish a visit.</li>
+        <li>Three ways to run, chosen automatically: your own keys; a shared demo service that holds the keys behind a daily budget; or no outside AI at all, using the browser's speech and built-in rules.</li>
+        <li>28 automated tests cover the parsers, the intake conversation and the spending limits.</li>
+        <li>Measured on the prototype: sorting a spoken answer takes about 1 to 2.5 seconds, and reading a dictation about 3 to 5 seconds.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Not built yet</h2>
+      <ul>
+        <li>Logins and roles. Today anyone who opens the address can open any screen.</li>
+        <li>Patient history across visits, appointments, billing.</li>
+        <li>Languages other than Tamil and English.</li>
+        <li>Storage beyond one clinic and one day's queue.</li>
+        <li>A trial in a real clinic. No clinic has used it yet.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Nalam · pitch deck</span><span>4</span></div>
+</section>
+
+<section>
+  <div class="kicker">4 · Users</div>
+  <h1>The clinic buys it. Four people use it, and none of them has to type.</h1>
+  <div class="cols two">
+    <div class="box sun">
+      <h2>Buyer: the doctor who owns a small clinic</h2>
+      <p>One to three doctors, one person at the front desk, sometimes a nurse. What they get:</p>
+      <ul>
+        <li>More of each short consultation spent on the patient, not on re-asking.</li>
+        <li>A front desk that keeps moving without a second hire.</li>
+        <li>Prescriptions without handwriting or a data-entry step.</li>
+        <li>Fewer calls from the pharmacy asking what was written.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Users</h2>
+      <ul>
+        <li><strong>Patient.</strong> Any age, speaking Tamil, English or a mix of both. No app to install, no sign-up, no reading or typing needed.</li>
+        <li><strong>Receptionist.</strong> Freed from asking the same questions; called with one tap when a patient is stuck.</li>
+        <li><strong>Nurse.</strong> Sees the answers and adds only the readings.</li>
+        <li><strong>Doctor.</strong> Reads first, asks only follow-up questions, dictates, confirms.</li>
+      </ul>
+      <p class="small" style="margin-top: 10px;">First market: Tamil-speaking clinics, starting in Coimbatore.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Nalam · pitch deck</span><span>5</span></div>
+</section>
+
+<section>
+  <div class="kicker">5 · Market size</div>
+  <h1>Private doctors and clinics treat the largest share of India's outpatients.</h1>
+  <div class="cols two">
+    <div class="box">
+      <h2>What is known</h2>
+      <ul>
+        <li><strong>43%</strong> of ailments treated outside hospital admission are treated by private doctors and clinics; government hospitals treat 30% (National Sample Survey, 75th round, 2017–18).</li>
+        <li><strong>13.9 lakh</strong> allopathic doctors are registered in India (reply in the Rajya Sabha, December 2025). The government counts 80% as practising: about 11 lakh.</li>
+        <li><strong>1.49 lakh</strong> of them are registered in Tamil Nadu, the second-highest state (National Medical Commission data, July 2024).</li>
+        <li>There is no official count of small private clinics, so the figures on the right are estimates.</li>
+      </ul>
+    </div>
+    <div class="box tint">
+      <h2>Our estimate, with the assumptions stated</h2>
+      <p class="small">Assumed: one in four practising doctors works in a small clinic; 30 visits a day; 26 days a month; ₹5 a visit paid by the clinic.</p>
+      <table style="margin-top: 10px;">
+        <tr><th></th><th>Doctors</th><th>Visits a month</th><th>Revenue a year</th></tr>
+        <tr><td>Tamil Nadu</td><td>about 30,000</td><td>2.3 crore</td><td>about ₹140 crore</td></tr>
+        <tr><td>India</td><td>about 2.8 lakh</td><td>21.7 crore</td><td>about ₹1,300 crore</td></tr>
+      </table>
+      <p class="small" style="margin-top: 10px;">The share of doctors in small clinics and the price are our assumptions and are the first things the pilot will test.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Nalam · pitch deck</span><span>6</span></div>
+</section>
+
+<section>
+  <div class="kicker">6 · What exists</div>
+  <h1>Existing products start when the doctor starts talking. Nalam starts at the front desk.</h1>
+  <div class="cols two">
+    <div class="box">
+      <h2>Crowded: dictation for doctors</h2>
+      <ul>
+        <li><strong>EkaCare</strong> makes EkaScribe, which listens to a consultation and drafts the notes. On 11 November 2026 EkaCare was selected as technology partner for the National Health Authority's voice scribe for doctors in public health facilities.</li>
+        <li><strong>HealthPlix</strong> and <strong>Augnito</strong> also serve doctors with prescription software and clinical dictation.</li>
+      </ul>
+      <p class="small" style="margin-top: 8px;">These save the doctor typing time. They begin in the consulting room.</p>
+    </div>
+    <div class="box tint">
+      <h2>Thin: the patient's own words, captured once</h2>
+      <ul>
+        <li>Nalam begins at reception. The patient's answers are captured once, in their language, and carried to the nurse and the doctor.</li>
+        <li>It saves the doctor <strong>asking</strong> time as well as writing time, and saves the patient from repeating themselves.</li>
+        <li>It ends with something the patient can use: a prescription in their language.</li>
+      </ul>
+      <p class="small" style="margin-top: 8px;">In a short search we found no established product in Indian clinics that takes the patient's history by voice at reception. Others may be building one.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Nalam · pitch deck</span><span>7</span></div>
+</section>
+
+<section>
+  <div class="kicker">7 · Safety</div>
+  <h1>Built to be careful: the app writes down what people say, and a person confirms it.</h1>
+  <div class="cols three">
+    <div class="box"><h2>No medical advice at intake</h2><p class="small">The questions are a fixed script. The app collects what the patient says and never comments on what the problem might be.</p></div>
+    <div class="box"><h2>Urgent words alert staff</h2><p class="small">Chest pain or difficulty breathing, in Tamil, English or mixed speech, marks the token urgent. This is a fixed word check that works without AI. AI may add a flag; it can never remove one.</p></div>
+    <div class="box"><h2>A person is one tap away</h2><p class="small">"Call the receptionist" is on every intake screen, and is highlighted after two missed answers.</p></div>
+    <div class="box"><h2>The doctor confirms every line</h2><p class="small">Each medicine line is confirmed on its own, then the whole prescription. The server refuses to save a prescription with an unconfirmed line.</p></div>
+    <div class="box"><h2>The app never suggests a medicine</h2><p class="small">A medicine name that is not in the doctor's own words is dropped and reported. A number the app had to repair is highlighted for checking.</p></div>
+    <div class="box"><h2>Hold to talk</h2><p class="small">The app listens only while the button is held, so other voices in a waiting room are not picked up and recording is always deliberate.</p></div>
+  </div>
+  <div class="foot"><span>Nalam · pitch deck</span><span>8</span></div>
+</section>
+
+<section>
+  <div class="kicker">8 · Dependencies</div>
+  <h1>Nothing in the core flow depends on a paid service. Each one has a fallback that already works.</h1>
+  <table>
+    <tr><th>Depends on</th><th>Used for</th><th>If it gets costly</th><th>If it stops</th></tr>
+    <tr><td>Sarvam AI speech</td><td>Listening in Tamil and English, and the spoken read-back. List price: ₹30 an hour to transcribe, ₹30 per 10,000 characters to speak.</td><td>The fixed questions are pre-recorded clips, so asking them costs nothing. A daily budget stops paid calls. Another speech provider replaces one file.</td><td>The same session switches to the browser's built-in speech. Typing is available on every step.</td></tr>
+    <tr><td>Anthropic Claude</td><td>Sorting a long answer into fields, the English summary, reading the dictation, translating advice.</td><td>The frequent job already uses the small model. Dictation can move to it too. The daily budget applies.</td><td>Built-in rules read the answers and the dictation, and the screen says so. There is no summary.</td></tr>
+    <tr><td>The browser</td><td>Microphone, and speech when Sarvam is off.</td><td>No cost.</td><td>Firefox cannot listen, so it falls back to typing.</td></tr>
+    <tr><td>One small server</td><td>The shared demo copy that holds the keys.</td><td>Per-visitor limit and an off switch.</td><td>Every copy keeps working alone with the fallbacks above.</td></tr>
+  </table>
+  <p class="small" style="margin-top: 12px;"><strong>Cost today:</strong> we estimate about ₹3 for a visit done fully by voice, at list prices; the larger model reading the dictation is the biggest part. A test run of five patients, one fully by voice, came to about ₹6 on the app's own spend counter.</p>
+  <div class="foot"><span>Nalam · pitch deck</span><span>9</span></div>
+</section>
+
+<section>
+  <div class="kicker">9 · Launch plan</div>
+  <h1>One clinic first, then ten, then Tamil Nadu.</h1>
+  <div class="cols three">
+    <div class="box">
+      <h2>December 2026 to January 2027</h2>
+      <p><strong>One clinic in Coimbatore, two weeks.</strong></p>
+      <p class="small">No clinic has agreed yet; finding one is the first task. Measured in the trial:</p>
+      <ul class="small">
+        <li>patients who finish intake without help</li>
+        <li>minutes from token to doctor</li>
+        <li>corrections per prescription</li>
+        <li>cost per visit</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>February to April 2027</h2>
+      <p><strong>Ten clinics in Coimbatore district.</strong></p>
+      <p class="small">Built before this step:</p>
+      <ul class="small">
+        <li>staff sign-in by mobile number</li>
+        <li>patient consent and data retention in line with the Digital Personal Data Protection Act</li>
+        <li>history across visits</li>
+        <li>the prescription sent on WhatsApp</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>From mid 2027</h2>
+      <p><strong>Tamil Nadu, then other languages.</strong></p>
+      <ul class="small">
+        <li>Reach clinics through doctors' associations and the people who already sell them software.</li>
+        <li>Add languages one state at a time; the intake script is the only part that is written per language.</li>
+        <li>Links to pharmacy, lab and existing clinic record systems.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small" style="margin-top: 14px;"><strong>Price to test:</strong> ₹5 a visit, paid by the clinic, with the first month free. Against a cost of about ₹3 a visit today.</p>
+  <div class="foot"><span>Nalam · pitch deck</span><span>10</span></div>
+</section>
+
+<section>
+  <div class="kicker">10 · Risks and limits</div>
+  <h1>What could go wrong, and what the prototype does not yet do.</h1>
+  <div class="cols two">
+    <div class="box">
+      <h2>Risks</h2>
+      <ul>
+        <li><strong>Speech errors on medicine names and doses.</strong> This is the one error that could cause harm. It is handled by line-by-line confirmation and by highlighting repaired numbers. It is not eliminated.</li>
+        <li><strong>Noisy waiting rooms and older patients.</strong> Hold-to-talk and the receptionist button are the answer so far; the clinic trial will show whether they are enough.</li>
+        <li><strong>Clinics may not pay per visit.</strong> The price is an assumption until the trial.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Limits of the prototype</h2>
+      <ul>
+        <li>The Tamil wording was written without a clinic's review.</li>
+        <li>When Sarvam and Claude are on, they receive the audio and text of each answer. Nothing is anonymised yet.</li>
+        <li>Voice needs Chrome, Edge or Safari, and HTTPS on a tablet or phone.</li>
+        <li>Data is one file for one clinic and one day.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Nalam · pitch deck</span><span>11</span></div>
+</section>
+
+<section>
+  <div class="kicker">Sources</div>
+  <h1>Where the figures come from.</h1>
+  <ul class="src">
+    <li><strong>Consultation length:</strong> Irving G. and others, "International variations in primary care physician consultation time: a systematic review of 67 countries", BMJ Open, 2017. The India figure is from 2015-era studies, largely in government facilities. https://pmc.ncbi.nlm.nih.gov/articles/5695512</li>
+    <li><strong>Where outpatients are treated:</strong> National Sample Survey, 75th round, "Key Indicators of Social Consumption in India: Health" (July 2017 to June 2018), Ministry of Statistics and Programme Implementation. https://pib.gov.in/PressReleasePage.aspx?PRID=1593246</li>
+    <li><strong>Registered doctors in India:</strong> written reply of the Union Health Minister in the Rajya Sabha, December 2025 (13,88,185 allopathic doctors; 80% assumed available), as reported by Deccan Herald. https://www.deccanherald.com/india/doctor-population-ratio-1811-in-india-union-health-minister-j-p-nadda-3817146</li>
+    <li><strong>Registered doctors in Tamil Nadu:</strong> National Medical Commission data shared in Parliament, July 2024 (1,49,399), as reported by Medical Dialogues. The state council's own count is reported to be higher.</li>
+    <li><strong>EkaCare and the National Health Authority:</strong> company announcement of 11 November 2026, as reported by Analytics India Magazine. https://analyticsindiamag.com/ai-news/nha-selects-ekacare-for-ai-voice-scribe-in-public-health-facilities</li>
+    <li><strong>Sarvam AI prices:</strong> Sarvam's API pricing page, read in November 2026. https://sarvam.ai/api-pricing</li>
+    <li><strong>Cost per visit, speeds and test counts:</strong> measured on the prototype in November 2026. The cost is the app's own estimate from the public price lists, not a bill.</li>
+    <li><strong>Market estimate:</strong> our own arithmetic from the figures above. The assumptions are stated on the market size page.</li>
+  </ul>
+  <div class="foot"><span>Nalam · pitch deck</span><span>12</span></div>
+</section>
+
+</body>
+</html>
