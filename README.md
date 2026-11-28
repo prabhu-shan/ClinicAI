@@ -8,6 +8,7 @@ A small clinic loses time at every step of a visit. The same questions are asked
 
 ## For the judges
 
+- **Live demo:** <https://nalam.kansovhq.com> (use made-up patients; it has no logins)
 - **Pitch deck:** [docs/pitch-deck.pdf](docs/pitch-deck.pdf)
 - **Demo video script,** and what in the video is real and what is staged: [docs/demo-script.md](docs/demo-script.md)
 - **Start the app:** the one command below. No keys are needed.

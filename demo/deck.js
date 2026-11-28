@@ -10,7 +10,7 @@ import { chromium } from 'playwright'
 const LINKS = {
   'Code': '',
   'Demo video': '',
-  'Live demo': '',
+  'Live demo': 'https://nalam.kansovhq.com',
 }
 
 const docs = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'docs')
